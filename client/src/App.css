@@ -1,0 +1,73 @@
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  background-color: #0b1120;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  border-bottom: 1px solid 1e293b;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.nav-link {
+  color: #94a3b8;
+}
+
+.hero {
+  max-width: 900px;
+  margin: 120px auto;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #38bdf8;
+}
+
+.hero p {
+  color: #94a3b8;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.buttons {
+  margin-top: 35px;
+}
+
+button {
+  padding: 14px 24px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #38bdf8;
+  color: #0b1120;
+}
+
+.secondary-btn {
+  background: #1e293b;
+  color: white;
+  }
