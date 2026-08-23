@@ -1,6 +1,8 @@
 import { useState } from "react";
 
 function Hero() {
+
+    const [players , setPlayers] = useState([]);
     const [showMessage, setShowMessage] = useState(false);
   
     return (
@@ -17,7 +19,15 @@ function Hero() {
       <div className="buttons">
         <button 
             className="primary-btn"
-            onClick={() => setShowMessage(true)}
+            onClick={() => {
+              fetch("http://localhost:5000/api/players")
+                .then(response => response.json())
+                .then(data => {
+                  setPlayers(data);
+                  setShowMessage(true);
+                });
+                
+            }}
         >
           Explore Players
         </button>
@@ -32,6 +42,16 @@ function Hero() {
             Player scouting module coming soon ⚽
         </p>
       )}
+
+      {players.length > 0 && (
+        <div>
+          {players.map(player => (
+            <p key ={player.id}>
+                {player.name} - {player.position} - {player.club}
+            </p>
+          ))}
+        </div>
+      ) }
     </main>
   );
 }
