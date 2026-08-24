@@ -13,8 +13,7 @@ app.get("/", (req,res) => {
     res.send("ScoutX AI Backend is running!");
 });
 
-app.get("/api/players", (req,res) => {
-    res.json([
+const players = [
         {
             id : 1,
             name : "Lionel Messi",
@@ -35,7 +34,20 @@ app.get("/api/players", (req,res) => {
             position : "ST",
             club : "Barcelona"
         }
-    ]);
+    ]
+app.get("/api/players", (req,res) => {
+    res.json(players);
+});
+
+app.get("/api/players/:id", (req, res) => {
+const id = Number(req.params.id);
+const player = players.find(p => p.id === id);
+if (!player) {
+
+return res.status(404).json({ message: "Player not found" });
+
+}
+res.json(player);
 });
 
 app.listen(PORT, () => {
