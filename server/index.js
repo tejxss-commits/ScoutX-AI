@@ -3,7 +3,15 @@ const express = require("express");
 
 const cors = require("cors");
 
-const app = express();
+const { MongoClient, ObjectId } = require("mongodb");
+
+const app = express(); 
+
+const client = new MongoClient("mongodb://127.0.0.1:27017");
+
+const db = client.db("ScoutX");
+
+const playersCollection = db.collection("players");
 
 app.use(cors());
 
@@ -13,43 +21,46 @@ app.get("/", (req,res) => {
     res.send("ScoutX AI Backend is running!");
 });
 
-const players = [
-        {
-            id : 1,
-            name : "Lionel Messi",
-            position : "RW",
-            club : "Barcelona"
-        },
+    app.get("/api/players", async (req, res) => {
+    try {
+        const players = await playersCollection.find().toArray();
 
-        {
-            id : 2,
-            name : "Neymar Junior",
-            position : "LW",
-            club : "Barcelona"
-        },
+        res.json(players);
+    } catch (error) {
+        res.status(500).json({ message: "Failed to fetch players" });
+    }
+});
 
-        {
-            id : 3,
-            name : "Luiz Suarez",
-            position : "ST",
-            club : "Barcelona"
+    app.get("/api/players/:id", async (req, res) => {
+    try {
+        const id = new ObjectId(req.params.id);
+
+        const player = await playersCollection.findOne({ _id: id });
+
+        if (!player) {
+            return res.status(404).json({ message: "Player not found" });
         }
-    ]
-app.get("/api/players", (req,res) => {
-    res.json(players);
+
+        res.json(player);
+    } catch (error) {
+        res.status(400).json({ message: "Invalid player ID" });
+    }
 });
 
-app.get("/api/players/:id", (req, res) => {
-const id = Number(req.params.id);
-const player = players.find(p => p.id === id);
-if (!player) {
+ 
 
-return res.status(404).json({ message: "Player not found" });
+async function startServer() {
+    try {
+        await client.connect();
 
+        console.log("Connected to MongoDB");
+
+        app.listen(PORT, () => {
+            console.log(`ScoutX AI server is running on http://localhost:${PORT}`);
+        });
+    } catch (error) {
+        console.error("MongoDB connection failed:", error);
+    }
 }
-res.json(player);
-});
 
-app.listen(PORT, () => {
-    console.log(`ScoutX AI server is running on http://localhost:${PORT}`);
-});
+startServer();
